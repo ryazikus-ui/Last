@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Репетитор по Истории и Обществознанию - Рязанцев В.И.</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+
+        :root {
+            --primary-color: #2c3e50; /* Темно-синий/графитовый */
+            --secondary-color: #34495e; /* Чуть светлее */
+            --accent-color: #e67e22; /* Оранжевый акцент */
+            --text-color: #ecf0f1; /* Светлый текст */
+            --light-bg: #f9f9f9;
+            --dark-bg: #222d3a;
+            --border-color: #4a667e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--dark-bg);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease;
+        }
+
+        .header.scrolled {
+            background-color: var(--secondary-color);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--accent-color);
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        .main-nav ul li {
+            margin-left: 30px;
+        }
+
+        .main-nav ul li a {
+            color: var(--text-color);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        .main-nav ul li a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+
+        .main-nav ul li a:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://via.placeholder.com/1920x1080/2c3e50/ecf0f1?text=Фон+для+занятий') no-repeat center center/cover;
+            color: var(--text-color);
+            text-align: center;
+            padding: 180px 0 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        #hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        #hero p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: zoomIn 1s ease-out 1s forwards;
+            opacity: 0;
+        }
+
+        .btn:hover {
+            background-color: #e06e1b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+            background-color: var(--dark-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--secondary-color);
+        }
+
+        section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8em;
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--accent-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        #about {
+            background-color: var(--dark-bg);
+        }
+
+        #about .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            color: var(--light-bg);
+        }
+
+        #about .about-text {
+            flex: 2;
+        }
+
+        #about .about-text h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        #about .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+
+        #about .about-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        #about .about-image img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        #about .about-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Education & Awards Sections */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            justify-content: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            background-color: var(--primary-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .gallery-item img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            display: block;
+            margin: 0 auto 15px;
+        }
+
+        .gallery-item p {
+            font-size: 0.95em;
+            color: var(--text-color);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Services Section */
+        #services .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--primary-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .service-card p {
+            font-size: 1.1em;
+            color: var(--light-bg);
+            margin-bottom: 20px;
+        }
+
+        .service-card .price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-top: 20px;
+        }
+
+        .service-card .price span {
+            font-size: 0.6em;
+            font-weight: 400;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: var(--dark-bg);
+            color: var(--light-bg);
+            text-align: center;
+        }
+
+        #contact .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .contact-item {
+            text-align: center;
+            flex-basis: 250px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 3em;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .contact-item h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .contact-item p {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .contact-item a {
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9em;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Keyframes for animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-nav ul li {
+                margin-left: 20px;
+            }
+            #hero h1 {
+                font-size: 2.8em;
+            }
+            #hero p {
+                font-size: 1.1em;
+            }
+            section h2 {
+                font-size: 2.2em;
+            }
+            #about .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            #about .about-image {
+                margin-top: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .main-nav ul li {
+                margin: 0 15px 10px;
+            }
+            #hero {
+                padding-top: 200px; /* Adjust for fixed header */
+            }
+            #hero h1 {
+                font-size: 2.2em;
+            }
+            #hero p {
+                font-size: 1em;
+            }
+            .btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+            section {
+                padding: 60px 0;
+            }
+            section h2 {
+                font-size: 2em;
+                margin-bottom: 40px;
+            }
+            .gallery, .service-grid, .contact-info {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .contact-item {
+                flex-basis: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5em;
+            }
+            .main-nav ul li {
+                margin: 0 10px 8px;
+            }
+            #hero h1 {
+                font-size: 1.8em;
+            }
+            #hero p {
+                font-size: 0.9em;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            section h2 {
+                font-size: 1.8em;
+            }
+            .service-card h3 {
+                font-size: 1.4em;
+            }
+            .service-card .price {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="#hero" class="logo">В.И. Рязанцев</a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#education">Образование</a></li>
+                    <li><a href="#awards">Награды</a></li>
+                    <li><a href="#services">Услуги и Цены</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный раздел -->
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Мастерская Знаний: <br> История и Обществознание без границ!</h1>
+                <p>Ваш путь к глубокому пониманию и высоким баллам на экзаменах.</p>
+                <a href="#contact" class="btn">Начать заниматься!</a>
+            </div>
+        </section>
+
+        <!-- Раздел "Обо мне" (добавил для полноты, можно удалить или изменить) -->
+        <section id="about" class="bg-dark-light">
+            <div class="container">
+                <h2>Обо мне</h2>
+                <div class="about-content">
+                    <div class="about-image">
+                        <!-- Здесь можно вставить ваше фото -->
+                        <img src="https://via.placeholder.com/250/e67e22/ffffff?text=Ваше+Фото" alt="Рязанцев Владимир Иванович">
+                    </div>
+                    <div class="about-text">
+                        <h3>Рязанцев Владимир Иванович</h3>
+                        <p>Я, Владимир Иванович, профессиональный педагог и репетитор по Истории и Обществознанию с многолетним стажем. Моя миссия – не просто передать знания, но и развить у учеников критическое мышление, логику и глубокий интерес к изучаемым предметам.</p>
+                        <p>Использую современные методики обучения, индивидуальный подход к каждому ученику и авторские материалы, которые помогают эффективно готовиться к ОГЭ, ЕГЭ и успешно усваивать школьную программу. Мои ученики ежегодно показывают отличные результаты!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел "Образование" -->
+        <section id="education">
+            <div class="container">
+                <h2>Образование</h2>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/500x350/2c3e50/ecf0f1?text=Скан+Диплома+1" alt="Диплом 1">
+                        <p>Диплом о высшем образовании (история).</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/500x350/2c3e50/ecf0f1?text=Скан+Диплома+2" alt="Диплом 2">
+                        <p>Диплом о переподготовке (обществознание).</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/500x350/2c3e50/ecf0f1?text=Скан+Сертификата" alt="Сертификат">
+                        <p>Сертификат о повышении квалификации.</p>
+                    </div>
+                    <!-- Добавьте больше div.gallery-item для других дипломов -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел "Награды" -->
+        <section id="awards">
+            <div class="container">
+                <h2>Награды и Благодарности</h2>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/500x350/34495e/ecf0f1?text=Благодарность+1" alt="Благодарность 1">
+                        <p>Благодарственное письмо от родителей.</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/500x350/34495e/ecf0f1?text=Грамота+2" alt="Грамота 2">
+                        <p>Почетная грамота за вклад в образование.</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/500x350/34495e/ecf0f1?text=Награда+3" alt="Награда 3">
+                        <p>Сертификат участника педагогической конференции.</p>
+                    </div>
+                    <!-- Добавьте больше div.gallery-item для других наград -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел "Услуги и Цены" -->
+        <section id="services">
+            <div class="container">
+                <h2>Услуги и Цены</h2>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <h3>Подготовка к ОГЭ</h3>
+                        <p>Комплексная подготовка к Основному Государственному Экзамену по Истории и Обществознанию. Разбор заданий, заполнение пробелов, тренировка формата экзамена.</p>
+                        <div class="price">1200 <span>₽/60 мин</span></div>
+                    </div>
+                    <div class="service-card">
+                        <h3>Подготовка к ЕГЭ</h3>
+                        <p>Интенсивный курс подготовки к Единому Государственному Экзамену. Глубокое изучение материала, отработка сложных заданий, написание эссе и исторического сочинения.</p>
+                        <div class="price">1500 <span>₽/60 мин</span></div>
+                    </div>
+                    <div class="service-card">
+                        <h3>Помощь в усвоении материала</h3>
+                        <p>Индивидуальные занятия для учеников 5-11 классов. Помощь с домашними заданиями, объяснение сложных тем, углубленное изучение отдельных разделов программы.</p>
+                        <div class="price">1000 <span>₽/60 мин</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел "Контакты" -->
+        <section id="contact">
+            <div class="container">
+                <h2>Контакты</h2>
+                <p>Готов ответить на все ваши вопросы и помочь начать путь к знаниям!</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3>Телефон</h3>
+                        <p><a href="tel:+79XXXXXXXXX">+7 (9XX) XXX-XX-XX</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <h3>Email</h3>
+                        <p><a href="mailto:ryazantsev.tutor@example.com">ryazantsev.tutor@example.com</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-telegram-plane"></i>
+                        <h3>Telegram</h3>
+                        <p><a href="https://t.me/your_telegram_id" target="_blank">@your_telegram_id</a></p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-vk"></i>
+                        <h3>ВКонтакте</h3>
+                        <p><a href="https://vk.com/your_vk_id" target="_blank">Моя страница ВК</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Рязанцев Владимир Иванович. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Скрытие/появление и изменение цвета хедера при прокрутке
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
